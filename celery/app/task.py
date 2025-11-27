@@ -743,6 +743,10 @@ class Task:
             **options
         )
 
+        # Strip x-death header from retry message
+        if 'headers' in S.options and S.options['headers']:
+            S.options['headers'].pop('x-death', None)
+
         if max_retries is not None and retries > max_retries:
             if exc:
                 # On Py3: will augment any current exception with
